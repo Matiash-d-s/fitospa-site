@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-metrika-id="">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -321,7 +321,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
         <li><a href="#contact">Контакты</a></li>
       </ul>
     </nav>
-    <a class="nav-cta" href="#contact">Заказать</a>
+    <a class="cart-link" href="#cart">Корзина (<span id="cart-count">0</span>)</a><a class="nav-cta" href="#contact">Заказать</a>
   </div>
 </header>
 
@@ -355,9 +355,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
   <div class="wrap about-grid">
     <div class="about-text reveal">
       <p class="eyebrow">О бренде</p>
-      <h2>Оздоровительные бомбочки FITOSPA от компании <strong>Botanika &amp; Garden</strong></h2>
+      <h2>Бомбочки для ванн FITOSPA от компании <strong>Botanika &amp; Garden</strong></h2>
       <p>Уникальный продукт на основе натуральных органических трав. В составе — полезные растения и компоненты, применяемые в официальной и народной медицине на протяжении веков.</p>
-      <p>Каждая бомбочка FITOSPA — это забота о теле и душе, объединяющая древние знания о лечебных свойствах растений с современными технологиями.</p>
+      <p>Каждая бомбочка FITOSPA — это забота о теле и душе, объединяющая древние знания о традиционном применении растений с современными технологиями.</p>
       <ul class="about-list">
         <li>Домашние SPA-ритуалы</li>
         <li>100 % натуральный состав — без агрессивной химии и красителей</li>
@@ -418,7 +418,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
             <li><strong>Листья и кора дуба</strong></li>
             <li><strong>Почки и листья берёзы</strong></li>
           </ul>
-          <a class="product-btn" data-product="Сила леса" href="#contact">Выбрать состав</a>
+          <p class="price-note">Цена по запросу</p><a class="product-btn" data-product="Сила леса" href="#contact">В корзину</a>
         </div>
       </article>
 
@@ -433,7 +433,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
             <li><strong>Трава пустырника</strong></li>
             <li><strong>Морская соль с магнием</strong></li>
           </ul>
-          <a class="product-btn" data-product="Частичка солнца" href="#contact">Выбрать состав</a>
+          <p class="price-note">Цена по запросу</p><a class="product-btn" data-product="Частичка солнца" href="#contact">В корзину</a>
         </div>
       </article>
 
@@ -447,13 +447,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
             <li><strong>Эхинацея пурпурная</strong></li>
             <li><strong>Трава пустырника</strong></li>
           </ul>
-          <a class="product-btn" data-product="Природный щит" href="#contact">Выбрать состав</a>
+          <p class="price-note">Цена по запросу</p><a class="product-btn" data-product="Природный щит" href="#contact">В корзину</a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
+<section id="cart" aria-labelledby="cart-heading"><div class="wrap"><p class="eyebrow">Ваш выбор</p><h2 id="cart-heading">Корзина FITOSPA</h2><p>Выберите количество. Менеджер подтвердит стоимость, наличие и доставку.</p><div class="cart-panel"><div id="cart-items">Корзина пока пуста.</div><p class="cart-status" id="cart-status" role="status"></p><div class="cart-actions"><button id="cart-copy" type="button" disabled>Скопировать заказ</button><button id="cart-clear" type="button" disabled>Очистить</button><a id="cart-email" class="btn btn-solid" href="mailto:botanik_garden@bk.ru" hidden>Отправить по почте</a><a id="cart-checkout" class="btn btn-ghost" href="#contact">Перейти к заявке</a></div><noscript>Для корзины включите JavaScript. Заказ также можно оформить через форму ниже.</noscript></div></div></section>
 <!-- HOW TO -->
 <section class="howto" id="howto">
   <div class="wrap">
@@ -502,7 +503,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
   <div class="wrap contact-grid">
     <div class="contact-info reveal">
       <p class="eyebrow">Контакты</p>
-      <h2>Начните свой путь к здоровью и красоте вместе с FITOSPA</h2>
+      <h2>Откройте свой SPA-ритуал вместе с FITOSPA</h2>
       <p>Оставьте заявку — мы ответим на вопросы, поможем подобрать состав и соберём ваш SPA-набор.</p>
      <div class="origin">
         <b>Производство</b>
