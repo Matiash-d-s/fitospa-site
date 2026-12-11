@@ -318,7 +318,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
         <li><a href="#principles">Качество</a></li>
         <li><a href="#catalog">Продукция</a></li>
         <li><a href="#howto">Применение</a></li>
-        <li><a href="#contact">Контакты</a></li>
+        <li><a href="#delivery">Доставка</a></li><li><a href="#contact">Контакты</a></li>
       </ul>
     </nav>
     <a class="cart-link" href="#cart">Корзина (<span id="cart-count">0</span>)</a><a class="nav-cta" href="#contact">Заказать</a>
@@ -332,7 +332,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
       <div>
         <p class="eyebrow">Травы Южного Урала</p>
         <h1>Сила природы.<br>Искусство заботы о себе.</h1>
-        <p class="lead">Бомбочки для ванн и ванночек FITOSPA на основе трав Южного Урала. Создайте свой природный SPA-ритуал.</p>
+        <p class="shipping-banner">Доставка за наш счёт от 1 200 ₽</p><p class="lead">Бомбочки для ванн и ванночек FITOSPA на основе трав Южного Урала. Создайте свой природный SPA-ритуал.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#catalog">Выбрать свой состав</a>
           <a class="btn btn-ghost" href="#about">Узнать больше</a>
@@ -404,7 +404,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
     <div class="sec-head reveal">
       <p class="eyebrow">Продукция</p>
       <h2>Три состава — под любой запрос</h2>
-      <p>Три ботанические композиции для ваших домашних SPA-ритуалов.</p>
+      <p>Три ботанические композиции для ваших домашних SPA-ритуалов. Каждая бомбочка — 280 ₽.</p>
     </div>
     <div class="product-grid">
       <article class="product reveal" data-tone="forest">
@@ -418,7 +418,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
             <li><strong>Листья и кора дуба</strong></li>
             <li><strong>Почки и листья берёзы</strong></li>
           </ul>
-          <p class="price-note">Цена по запросу</p><a class="product-btn" data-product="Сила леса" href="#contact">В корзину</a>
+          <p class="price-note"><strong>280 ₽</strong><span> / 1 шт.</span></p><a class="product-btn" data-product="Сила леса" href="#contact">В корзину</a>
         </div>
       </article>
 
@@ -433,7 +433,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
             <li><strong>Трава пустырника</strong></li>
             <li><strong>Морская соль с магнием</strong></li>
           </ul>
-          <p class="price-note">Цена по запросу</p><a class="product-btn" data-product="Частичка солнца" href="#contact">В корзину</a>
+          <p class="price-note"><strong>280 ₽</strong><span> / 1 шт.</span></p><a class="product-btn" data-product="Частичка солнца" href="#contact">В корзину</a>
         </div>
       </article>
 
@@ -447,14 +447,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
             <li><strong>Эхинацея пурпурная</strong></li>
             <li><strong>Трава пустырника</strong></li>
           </ul>
-          <p class="price-note">Цена по запросу</p><a class="product-btn" data-product="Природный щит" href="#contact">В корзину</a>
+          <p class="price-note"><strong>280 ₽</strong><span> / 1 шт.</span></p><a class="product-btn" data-product="Природный щит" href="#contact">В корзину</a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section id="cart" aria-labelledby="cart-heading"><div class="wrap"><p class="eyebrow">Ваш выбор</p><h2 id="cart-heading">Корзина FITOSPA</h2><p>Выберите количество. Менеджер подтвердит стоимость, наличие и доставку.</p><div class="cart-panel"><div id="cart-items">Корзина пока пуста.</div><p class="cart-status" id="cart-status" role="status"></p><div class="cart-actions"><button id="cart-copy" type="button" disabled>Скопировать заказ</button><button id="cart-clear" type="button" disabled>Очистить</button><a id="cart-email" class="btn btn-solid" href="mailto:botanik_garden@bk.ru" hidden>Отправить по почте</a><a id="cart-checkout" class="btn btn-ghost" href="#contact">Перейти к заявке</a></div><noscript>Для корзины включите JavaScript. Заказ также можно оформить через форму ниже.</noscript></div></div></section>
+<section id="cart" aria-labelledby="cart-heading"><div class="wrap"><p class="eyebrow">Ваш выбор</p><h2 id="cart-heading">Корзина FITOSPA</h2><p>Выберите количество. Менеджер подтвердит наличие, способ оплаты и условия доставки.</p><div class="cart-panel"><div id="cart-items">Корзина пока пуста.</div><div class="cart-totals" aria-live="polite"><strong>Товары: <span id="cart-total">0 ₽</span></strong><p id="delivery-note">Доставка за счёт магазина от 1 200 ₽.</p><progress id="delivery-progress" max="1200" value="0" aria-label="До бесплатной доставки"></progress></div><p class="cart-status" id="cart-status" role="status"></p><div class="cart-actions"><button id="cart-copy" type="button" disabled>Скопировать заказ</button><button id="cart-clear" type="button" disabled>Очистить</button><a id="cart-email" class="btn btn-solid" href="mailto:botanik_garden@bk.ru" hidden>Отправить по почте</a><a id="cart-checkout" class="btn btn-ghost" href="#contact">Перейти к заявке</a></div><noscript>Для корзины включите JavaScript. Заказ также можно оформить через форму ниже.</noscript></div></div></section>
 <!-- HOW TO -->
 <section class="howto" id="howto">
   <div class="wrap">
@@ -498,6 +498,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px}
   </div>
 </section>
 
+<section id="delivery" class="delivery-section"><div class="wrap"><div class="sec-head"><p class="eyebrow">Условия заказа</p><h2>Доставка и оплата</h2></div><div class="delivery-grid"><article><h3>По всей России</h3><p>OZON, СДЭК, Яндекс Доставка. При заказе менее 1 200 ₽ доставку оплачивает покупатель. Точную стоимость согласует менеджер.</p></article><article><h3>Доставка за наш счёт</h3><p>При сумме заказа от 1 200 ₽ доставка осуществляется за счёт магазина.</p></article><article><h3>Удобная оплата</h3><p>СБП, перевод на карту или на расчётный счёт. Реквизиты и итоговую сумму сообщает менеджер после подтверждения заказа.</p></article></div></div></section>
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap contact-grid">
