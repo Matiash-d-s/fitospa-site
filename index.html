@@ -332,6 +332,18 @@ footer{padding-bottom:100px}
 @media(max-width:960px){.hero h1{font-size:clamp(2rem,4.8vw,3rem)}.hero-figure img[src$='collection.webp']{max-height:420px;width:auto}.hero-grid{gap:26px}}
 @media(max-width:600px){.hero h1{font-size:clamp(1.75rem,7vw,2.2rem)}.hero h1 span{display:inline}.hero h1 span:first-child{display:block}.hero h1 span:nth-child(2)::after{content:' '}.hero-figure img[src$='collection.webp']{max-height:340px}.max-float{right:12px;bottom:max(12px,env(safe-area-inset-bottom));width:52px;height:52px;justify-content:center;padding:0}.max-float span{display:none}.cart-link{gap:3px}}
 </style>
+<style>
+/* Seamless wide SPA hero */
+.hero{overflow:hidden;background:#122e26}
+.hero .hero-grid{position:relative;isolation:isolate;min-height:clamp(460px,40vw,650px);display:grid;grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);align-items:center;gap:0}
+.hero-grid>div:first-child{position:relative;z-index:2;padding:32px 0;max-width:620px}
+.hero-grid .hero-figure{position:absolute;z-index:-1;inset:0 calc(-1 * max(24px,(100vw - 1440px)/2)) 0 34%;margin:0;min-width:0;overflow:hidden}
+.hero-grid .hero-figure img{display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:right center;border:0;border-radius:0;background:transparent;mask-image:linear-gradient(to right,transparent 0%,#000 24%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 24%)}
+.hero-grid .hero-figure:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#122e26 0%,rgba(18,46,38,.82) 13%,rgba(18,46,38,.15) 34%,transparent 49%),linear-gradient(0deg,#122e26 0%,transparent 8%)}
+.hero-grid .hero-figure img[src$="collection.webp"]{width:100%;height:100%;max-height:none;object-fit:contain}
+.hero .hero-facts{position:relative;margin-top:18px}
+@media(max-width:960px){.hero .hero-grid{display:flex;flex-direction:column;align-items:stretch;min-height:0;gap:0}.hero-grid>div:first-child{padding:12px 0 24px;max-width:100%}.hero-grid .hero-figure{position:relative;z-index:0;inset:auto;order:1;margin:0 -18px;aspect-ratio:16/10}.hero-grid .hero-figure img{mask-image:none;-webkit-mask-image:none;object-fit:cover}.hero-grid .hero-figure:after{background:linear-gradient(180deg,#122e26 0%,transparent 13%,transparent 88%,#122e26 100%)}}
+</style>
 </head>
 <body>
 
@@ -368,7 +380,7 @@ footer{padding-bottom:100px}
         </div>
       </div>
       <figure class="hero-figure">
-        <img fetchpriority="high" decoding="async" src="img/collection.webp" onerror="this.onerror=null;this.src='img/herbs.jpg'" alt="Коллекция FITOSPA: Сила леса, Частичка солнца, Природный щит">
+        <img fetchpriority="high" decoding="async" width="1648" height="927" src="img/hero-spa.webp?v=1" onerror="this.onerror=null;this.src='img/collection.webp'" alt="Коллекция FITOSPA: Сила леса, Частичка солнца, Природный щит">
       </figure>
     </div>
     <div class="hero-facts">
