@@ -498,9 +498,9 @@ footer{padding-bottom:100px}
     <div class="sec-head center reveal">
       <p class="eyebrow" style="justify-content:center">Применение</p>
       <h2>Способы применения</h2>
-      <p>Один продукт — три сценария: полноценная ванна, ванночки и баня.</p>
+      <p>Четыре природных SPA-ритуала: ванна, ванночки для рук и ног, баня.</p>
     </div>
-    <div class="use-grid">
+    <div class="use-grid ritual-grid">
       <article class="use reveal">
         <img loading="lazy" decoding="async" src="img/bath.jpg" alt="Применение FITOSPA в ванне">
         <div class="use-body">
@@ -512,9 +512,19 @@ footer{padding-bottom:100px}
         </div>
       </article>
       <article class="use reveal">
-        <img loading="lazy" decoding="async" src="img/foot-bath.jpg" alt="Ванночка для ног с FITOSPA">
+        <img loading="lazy" decoding="async" width="960" height="720" src="img/hand-ritual.webp" onerror="this.onerror=null;this.src='img/foot-bath.jpg'" alt="SPA-ванночка для рук с бомбочкой FITOSPA Сила леса">
         <div class="use-body">
-          <h3>Ванночки для рук и ног</h3>
+          <h3>Ванночки для рук</h3>
+          <dl>
+            <dt>Дозировка</dt><dd>1 шт.</dd>
+            <dt>Время</dt><dd>7–10 минут</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="use reveal">
+        <img loading="lazy" decoding="async" width="960" height="720" src="img/foot-ritual.webp" onerror="this.onerror=null;this.src='img/foot-bath.jpg'" alt="SPA-ванночка для ног с бомбочкой FITOSPA Сила леса">
+        <div class="use-body">
+          <h3>Ванночки для ног</h3>
           <dl>
             <dt>Дозировка</dt><dd>1 шт.</dd>
             <dt>Время</dt><dd>7–10 минут</dd>
@@ -587,6 +597,12 @@ footer{padding-bottom:100px}
 </footer>
 
 <a class="max-float" href="https://max.ru/id164512844809_biz" target="_blank" rel="noopener" aria-label="Написать менеджеру FITOSPA в MAX (новая вкладка)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-9 9c-1.4 0-2.7-.3-3.9-.9L3 21l1.4-5.1A9 9 0 1 1 21 11.5Z"/><path d="M8 11h8M8 14h5" stroke-linecap="round"/></svg><span>Написать в MAX</span></a>
+<style>
+#howto .ritual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#howto .use img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+#howto .use-body{padding:24px 28px}
+@media(max-width:600px){#howto .ritual-grid{grid-template-columns:1fr;gap:18px}#howto .use-body{padding:20px}}
+</style>
 <script src="site.js" defer></script>
 </body>
 </html>
