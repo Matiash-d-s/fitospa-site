@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fitospa-art.ru/sitemap.xml
