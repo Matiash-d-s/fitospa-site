@@ -60,5 +60,18 @@ class BlogTest(unittest.TestCase):
         self.assertNotIn("ЧУЖОЙ ТЕКСТ", (self.root / "blog/vk-41_1.html").read_text())
         self.assertFalse((self.root / "blog/vk-41_2.html").exists())
         self.assertFalse((self.root / "blog/vk-41_3.html").exists())
+    def test_editorial_article_survives_and_deduplicates(self):
+        blog = self.root / "blog"
+        blog.mkdir()
+        path = "/blog/editorial-birch-buds.html"
+        (self.root / path.lstrip("/")).write_text("Reviewed article")
+        entry = {"title":"Reviewed title", "match_title":"Всё о берёзе.", "text":"Reviewed text", "date":"2026-01-01T09:00:00+03:00", "images":[], "path":path}
+        (blog / "editorial.json").write_text(json.dumps([entry], ensure_ascii=False), encoding="utf-8")
+        sync.synchronize(self.root, [post(1,"Все о березе!"),post(2,"Another title")], fetch_photos=False)
+        self.assertFalse((blog / "vk-41_1.html").exists())
+        self.assertTrue((blog / "vk-41_2.html").exists())
+        self.assertEqual("Reviewed article",(self.root / path.lstrip("/")).read_text())
+        self.assertIn(path,(self.root / "blog.html").read_text())
+        self.assertIn(path,(self.root / "sitemap.xml").read_text())
 if __name__ == "__main__":
     unittest.main()
