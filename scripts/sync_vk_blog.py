@@ -277,6 +277,36 @@ def sitemap(root, posts):
     return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(base, encoding="unicode") + "\n"
 
 
+def editorial_posts(root):
+    """Keep manually reviewed articles when the VK import refreshes."""
+    manifest = root / "blog" / "editorial.json"
+    if not manifest.is_file():
+        return []
+    posts = json.loads(manifest.read_text(encoding="utf-8"))
+    if not isinstance(posts, list):
+        raise RuntimeError("Invalid editorial blog manifest")
+    for post in posts:
+        path = post.get("path", "")
+        if not re.fullmatch(r"/blog/editorial-[a-z0-9-]+\.html", path):
+            raise RuntimeError("Invalid editorial article path")
+        if not (root / path.lstrip("/")).is_file():
+            raise RuntimeError("An editorial article is missing")
+        dt.datetime.fromisoformat(post["date"])
+    return posts
+
+
+def normalized_title(text):
+    return re.sub(r"[^\w]+", "", text.casefold().replace("ё", "е"))
+
+
+def combine_posts(imported, editorial):
+    # A reviewed editorial version takes precedence if the same VK title is imported later.
+    reviewed = {normalized_title(p.get("match_title", p["title"])) for p in editorial}
+    kept = [p for p in imported if normalized_title(p["title"]) not in reviewed]
+    combined = sorted(kept + editorial, key=lambda p: (p["date"], p.get("id", 0)), reverse=True)
+    return kept, combined
+
+
 def synchronize(root, raw, fetch_photos=True):
     blog = root / "blog"
     previous = blog / "photos"
@@ -289,11 +319,13 @@ def synchronize(root, raw, fetch_photos=True):
         owner, posts = normalize(raw, previous, photos, old.get("owner_id"), fetch_photos)
         if old.get("posts") and not posts:
             raise RuntimeError("Previously nonempty wall now empty; preserving published content pending review")
+        editorial = editorial_posts(root)
+        posts, all_posts = combine_posts(posts, editorial)
         for p in posts:
             (tmp / Path(p["path"]).name).write_text(article_page(p), encoding="utf-8")
         (tmp / "posts.json").write_text(json.dumps({"owner_id": owner, "posts": posts}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        index = index_page(posts)
-        new_sitemap = sitemap(root, posts)
+        index = index_page(all_posts)
+        new_sitemap = sitemap(root, all_posts)
         # Publish only after the full wall snapshot and all output have been rendered.
         blog.mkdir(exist_ok=True)
         for p in blog.glob("vk-*_*.html"):
@@ -307,7 +339,7 @@ def synchronize(root, raw, fetch_photos=True):
         shutil.copyfile(tmp / "posts.json", manifest)
         (root / "blog.html").write_text(index, encoding="utf-8")
         (root / "sitemap.xml").write_text(new_sitemap, encoding="utf-8")
-    print(f"Generated {len(posts)} public FITOSPA posts")
+    print(f"Generated {len(posts)} public FITOSPA posts; retained {len(editorial)} editorial articles")
 
 
 def main():
