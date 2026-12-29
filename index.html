@@ -199,13 +199,6 @@ h2{font-family:var(--ff-display);font-weight:400;font-size:clamp(1.6rem,3vw,2.3r
   font-size:.92rem;color:var(--linen-70);
 }
 .contact-info .origin b{display:block;color:var(--linen);font-weight:500;margin-bottom:4px}
-form{display:grid;gap:18px}
-.field label{display:block;font-size:.74rem;letter-spacing:1.4px;text-transform:uppercase;color:var(--linen-45);margin-bottom:8px}
-.field input,.field textarea{
-  width:100%;background:var(--pine-2);border:1px solid var(--line);border-radius:4px;
-  color:var(--linen);font-family:var(--ff-body);font-size:.96rem;font-weight:300;
-  padding:14px 16px;transition:border-color .25s;
-}
 .contact-list{list-style:none;margin-top:26px}
 .contact-list li{
   display:flex;align-items:baseline;gap:18px;
@@ -222,15 +215,6 @@ form{display:grid;gap:18px}
   transition:border-color .25s,color .25s;
 }
 .contact-list li a:hover{color:#a8c9a6;border-color:#a8c9a6}
-.field input:focus,.field textarea:focus{outline:none;border-color:var(--linen-45)}
-.field textarea{min-height:120px;resize:vertical}
-form .btn{border:none;cursor:pointer;font-family:var(--ff-body);justify-self:start}
-.form-note{font-size:.8rem;color:var(--linen-45)}
-.form-ok{
-  display:none;border:1px solid rgba(168,201,166,.4);border-radius:4px;
-  padding:14px 18px;font-size:.92rem;color:#a8c9a6;
-}
-.form-ok.show{display:block}
 
 /* footer */
 footer{border-top:1px solid var(--line);padding:34px 0 40px}
@@ -503,7 +487,7 @@ footer{padding-bottom:100px}
   </div>
 </section>
 
-<section id="cart" aria-labelledby="cart-heading"><div class="wrap"><p class="eyebrow">Ваш выбор</p><h2 id="cart-heading">Корзина FITOSPA</h2><p>Выберите количество. Менеджер подтвердит наличие, способ оплаты и условия доставки.</p><div class="cart-panel"><div id="cart-items">Корзина пока пуста.</div><div class="cart-totals" aria-live="polite"><strong>Товары: <span id="cart-total">0 ₽</span></strong><p id="delivery-note">Доставка за счёт магазина от 1 200 ₽.</p><progress id="delivery-progress" max="1200" value="0" aria-label="До бесплатной доставки"></progress></div><p class="cart-status" id="cart-status" role="status"></p><div class="cart-actions"><button id="cart-copy" type="button" disabled>Скопировать заказ</button><button id="cart-clear" type="button" disabled>Очистить</button><a id="cart-email" class="btn btn-solid" href="mailto:botanik_garden@bk.ru" hidden>Отправить по почте</a><a id="cart-checkout" class="btn btn-ghost" href="#contact">Перейти к заявке</a></div><noscript>Для корзины включите JavaScript. Заказ также можно оформить через форму ниже.</noscript></div></div></section>
+<section id="cart" aria-labelledby="cart-heading"><div class="wrap"><p class="eyebrow">Ваш выбор</p><h2 id="cart-heading">Корзина FITOSPA</h2><p>Выберите количество. Менеджер подтвердит наличие, способ оплаты и условия доставки.</p><div class="cart-panel"><div id="cart-items">Корзина пока пуста.</div><div class="cart-totals" aria-live="polite"><strong>Товары: <span id="cart-total">0 ₽</span></strong><p id="delivery-note">Доставка за счёт магазина от 1 200 ₽.</p><progress id="delivery-progress" max="1200" value="0" aria-label="До бесплатной доставки"></progress></div><p class="cart-status" id="cart-status" role="status"></p><div class="cart-actions"><button id="cart-copy" type="button" disabled>Скопировать заказ</button><button id="cart-clear" type="button" disabled>Очистить</button><a id="cart-email" class="btn btn-solid" href="mailto:botanik_garden@bk.ru" hidden>Отправить по почте</a><a id="cart-checkout" class="btn btn-ghost" href="#contact">Связаться с менеджером</a></div><noscript>Для корзины включите JavaScript. Заказ также можно оформить по телефону, электронной почте или в мессенджере.</noscript></div></div></section>
 <!-- HOW TO -->
 <section class="howto" id="howto">
   <div class="wrap">
@@ -565,7 +549,7 @@ footer{padding-bottom:100px}
     <div class="contact-info reveal">
       <p class="eyebrow">Контакты</p>
       <h2>Откройте свой SPA-ритуал вместе с FITOSPA</h2>
-      <p>Оставьте заявку — мы ответим на вопросы, поможем подобрать состав и соберём ваш SPA-набор.</p>
+      <p>Свяжитесь с нами — мы ответим на вопросы, поможем подобрать состав и соберём ваш SPA-набор.</p>
      <div class="origin">
         <b>Производство</b>
         Россия, Южный Урал — экологически чистый регион с уникальным климатом и богатой почвой.
@@ -590,11 +574,16 @@ footer{padding-bottom:100px}
         </li>
       </ul>
     </div>
-    <div class="reveal">
-      <div class="order-summary" id="order-summary" aria-live="polite">Выберите состав в каталоге или оставьте заявку на консультацию.</div>
-<script src="https://forms.yandex.ru/_static/embed.js" defer></script>
-      <iframe title="Форма заявки FITOSPA" loading="lazy" src="https://forms.yandex.ru/u/6a5e24bb84227cb175ee925f?iframe=1" frameborder="0" name="ya-form-6a5e24bb84227cb175ee925f" width="100%" style="min-height:640px;max-width:100%"></iframe>
-      <p class="form-note">Нажимая кнопку, вы соглашаетесь с <a href="privacy.html" style="color:inherit;text-decoration:underline">политикой обработки персональных данных</a>.</p>
+    <div class="contact-order cart-panel reveal">
+      <h3>Как оформить заказ</h3>
+      <p>Выберите товары в каталоге и отправьте список менеджеру по электронной почте, в MAX или ВКонтакте. Мы подтвердим наличие, оплату и доставку.</p>
+      <div class="order-summary" id="order-summary" aria-live="polite">Выберите состав в каталоге или свяжитесь с менеджером для консультации.</div>
+      <p class="cart-status" id="contact-order-status" role="status"></p>
+      <div class="cart-actions">
+        <button id="contact-order-copy" type="button" disabled>Скопировать заказ</button>
+        <a id="contact-order-email" class="btn btn-solid" href="mailto:botanik_garden@bk.ru" hidden>Отправить по почте</a>
+        <a class="btn btn-ghost" href="#cart">Вернуться в корзину</a>
+      </div>
     </div>
   </div>
 </section>
