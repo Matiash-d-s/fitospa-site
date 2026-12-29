@@ -1,0 +1,81 @@
+name: FITOSPA — блог и публикация сайта
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: fitospa-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    outputs:
+      publish: ${{ steps.mode.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Check existing Pages publishing mode
+        id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          if [ "$mode" = workflow ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Keep publishing from main until the owner selects GitHub Actions as the Pages source."
+          fi
+      - name: Test blog generator
+        if: steps.mode.outputs.publish == 'true'
+        run: python3 -m unittest discover -s tests -v
+      - name: Sync public VK posts
+        if: steps.mode.outputs.publish == 'true' && github.event_name != 'push'
+        env:
+          VK_SERVICE_TOKEN: ${{ secrets.VK_SERVICE_TOKEN }}
+        run: |
+          python3 scripts/sync_vk_blog.py
+          git add -- blog.html blog/ sitemap.xml
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Обновить блог FITOSPA из ВКонтакте"
+            git push origin HEAD:main
+          fi
+      - name: Prepare the static website
+        if: steps.mode.outputs.publish == 'true'
+        run: |
+          mkdir -p _site
+          cp -- *.html *.css *.js sitemap.xml robots.txt favicon.png CNAME _site/
+          cp -R -- img _site/
+          if [ -d blog ]; then cp -R -- blog _site/; fi
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+        if: steps.mode.outputs.publish == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.mode.outputs.publish == 'true'
+        with:
+          path: _site
+  deploy:
+    if: needs.build.outputs.publish == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish FITOSPA website
+        id: deployment
+        uses: actions/deploy-pages@v4
