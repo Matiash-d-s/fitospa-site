@@ -18,3 +18,5 @@ header{background:rgba(18,46,38,.97)}.nav{min-height:72px}.brand b{letter-spacin
 .product:target{outline:2px solid var(--gold);outline-offset:3px}
 
 .blog-home-link{margin-top:26px}
+
+.contact-order{margin-top:0;overflow-wrap:anywhere}.contact-order h3{font-family:var(--ff-display);font-weight:400;font-size:1.5rem;margin:0 0 12px}.contact-order>p:not(.cart-status){color:var(--linen-70);margin-bottom:20px}.contact-order .cart-actions{margin-top:8px}
